@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel Administrativo Completo RodaFood - Sistema de gerenciamento para food truck">
+  <title>no rolê - Painel Administrativo Completo</title>
+  <link rel="stylesheet" href="adm.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 18h14M5 18a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M9 18v-3h4.5M9 9h1.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5H9V9z"/>
+          <rect width="2" height="4" x="3" y="5" rx="1"/>
+          <rect width="2" height="4" x="19" y="5" rx="1"/>
+        </svg>
+        <h1>no rolê</h1>
+        <span class="version-badge">v2.0</span>
+      </div>
+      
+      <div class="sidebar-divider"></div>
+      
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <span class="nav-section-title">PRINCIPAL</span>
+          <ul>
+            <li>
+              <a href="#" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+                <span class="nav-notification">3</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="nav-section">
+          <span class="nav-section-title">OPERACIONAL</span>
+          <ul>
+            <li>
+              <a href="#" class="nav-link" data-section="pedidos">
+                <i class="fas fa-clipboard-list"></i>
+                Pedidos
+                <span class="nav-notification urgent">5</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="cardapio">
+                <i class="fas fa-utensils"></i>
+                Cardápio
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="estoque">
+                <i class="fas fa-boxes"></i>
+                Estoque
+                <span class="nav-notification warning">2</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="nav-section">
+          <span class="nav-section-title">FINANCEIRO</span>
+          <ul>
+            <li>
+              <a href="#" class="nav-link" data-section="relatorios">
+                <i class="fas fa-file-alt"></i>
+                Relatórios
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="despesas">
+                <i class="fas fa-receipt"></i>
+                Despesas
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="nav-section">
+          <span class="nav-section-title">CONFIGURAÇÕES</span>
+          <ul>
+            <li>
+              <a href="#" class="nav-link" data-section="configuracoes">
+                <i class="fas fa-cog"></i>
+                Configurações
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">
+            <img src="https://i.pravatar.cc/40" alt="Foto do usuário">
+          </div>
+          <div class="user-details">
+            <span class="user-name">Admin</span>
+            <span class="user-role">Admin</span>
+          </div>
+          <button class="user-menu-toggle">
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo principal expandido -->
+    <main class="main-content">
+      <header class="content-header">
+        <div class="header-left">
+          <button class="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+          <nav class="breadcrumb">
+            <a href="#">Home</a>
+            <span>/</span>
+            <a href="#" class="active">Dashboard</a>
+          </nav>
+        </div>
+        
+        <div class="header-actions">
+          <div class="search-box">
+            <input type="text" placeholder="Pesquisar...">
+            <button><i class="fas fa-search"></i></button>
+          </div>
+          
+          <div class="header-notifications">
+            <button class="notification-btn">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">4</span>
+            </button>
+            <div class="notification-dropdown">
+              <div class="notification-header">
+                <h4>Notificações</h4>
+                <button class="mark-all-read">Marcar todas como lidas</button>
+              </div>
+              <div class="notification-list">
+                <a href="#" class="notification-item unread">
+                  <div class="notification-icon">
+                    <i class="fas fa-exclamation-circle warning"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Estoque crítico: Hambúrguer está abaixo do mínimo</p>
+                    <span class="notification-time">2 min atrás</span>
+                  </div>
+                </a>
+                <a href="#" class="notification-item unread">
+                  <div class="notification-icon">
+                    <i class="fas fa-check-circle success"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Novo pedido #1298 recebido</p>
+                    <span class="notification-time">15 min atrás</span>
+                  </div>
+                </a>
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <div class="notification-content">
+                    <p>Entrega do fornecedor agendada para amanhã</p>
+                    <span class="notification-time">1 hora atrás</span>
+                  </div>
+                </a>
+              </div>
+              <div class="notification-footer">
+                <a href="#">Ver todas as notificações</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="status-toggle-container">
+            <button class="status-toggle">
+              <span class="status-indicator online"></span>
+              <span class="status-text">Aberto</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="status-dropdown">
+              <button class="status-option" data-status="open">
+                <span class="status-indicator online"></span>
+                Aberto
+              </button>
+              <button class="status-option" data-status="closed">
+                <span class="status-indicator offline"></span>
+                Fechado
+              </button>
+              <button class="status-option" data-status="maintenance">
+                <span class="status-indicator maintenance"></span>
+                Em manutenção
+              </button>
+            </div>
+          </div>
+          
+          <div id="current-date" class="current-date">
+            <i class="far fa-calendar-alt"></i>
+            <span>24 de Maio de 2025</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Seção Dashboard -->
+      <section id="dashboard" class="content-section active">
+        <div class="dashboard-grid">
+          <!-- Cards de resumo -->
+          <div class="dashboard-row">
+            <div class="dashboard-card summary">
+              <div class="card-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="card-content">
+                <h3>Pedidos Hoje</h3>
+                <p class="card-value">42</p>
+                <div class="card-progress positive">
+                  <span>+18% vs ontem</span>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard-card summary">
+              <div class="card-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <div class="card-content">
+                <h3>Faturamento</h3>
+                <p class="card-value">R$ 2.450,80</p>
+                <div class="card-progress positive">
+                  <span>+12% vs ontem</span>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 55%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard-card summary">
+              <div class="card-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <div class="card-content">
+                <h3>Itens Vendidos</h3>
+                <p class="card-value">128</p>
+                <div class="card-progress positive">
+                  <span>+8% vs ontem</span>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 45%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard-card summary alert">
+              <div class="card-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="card-content">
+                <h3>Estoque Crítico</h3>
+                <p class="card-value">5 itens</p>
+                <div class="card-progress negative">
+                  <span>Precisa de atenção</span>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Gráficos e métricas -->
+          <div class="dashboard-row">
+            <div class="dashboard-card chart-card">
+              <div class="card-header">
+                <h3>Vendas por Hora</h3>
+                <div class="card-actions">
+                  <button class="chart-filter active">Hoje</button>
+                  <button class="chart-filter">Semana</button>
+                  <button class="chart-filter">Mês</button>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="sales-by-hour-chart"></canvas>
+              </div>
+            </div>
+            
+            <div class="dashboard-card chart-card">
+              <div class="card-header">
+                <h3>Métodos de Pagamento</h3>
+                <div class="card-actions">
+                  <button class="chart-filter active">Hoje</button>
+                  <button class="chart-filter">Semana</button>
+                  <button class="chart-filter">Mês</button>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="payment-methods-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-row">
+            <div class="dashboard-card chart-card">
+              <div class="card-header">
+                <h3>Produtos Mais Vendidos</h3>
+                <div class="card-actions">
+                  <button class="chart-filter active">Hoje</button>
+                  <button class="chart-filter">Semana</button>
+                  <button class="chart-filter">Mês</button>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="top-products-chart"></canvas>
+              </div>
+            </div>
+            
+            <div class="dashboard-card metrics-card">
+              <div class="card-header">
+                <h3>Métricas Chave</h3>
+              </div>
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <div class="metric-value">R$ 45,80</div>
+                  <div class="metric-label">Ticket Médio</div>
+                  <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i> 5%
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-value">32 min</div>
+                  <div class="metric-label">Tempo Médio de Entrega</div>
+                  <div class="metric-change negative">
+                    <i class="fas fa-arrow-down"></i> 8%
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-value">78%</div>
+                  <div class="metric-label">Taxa de Retorno</div>
+                  <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i> 3%
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-value">4.7</div>
+                  <div class="metric-label">Avaliação Média</div>
+                  <div class="metric-change neutral">
+                    <i class="fas fa-equals"></i> 0%
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Pedidos recentes e estoque crítico -->
+          <div class="dashboard-row">
+            <div class="dashboard-card table-card">
+              <div class="card-header">
+                <h3>Pedidos Recentes</h3>
+                <a href="#" class="view-all">Ver todos</a>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Pedido #</th>
+                      <th>Cliente</th>
+                      <th>Total</th>
+                      <th>Hora</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#1298</td>
+                      <td>Carlos Silva</td>
+                      <td>R$ 58,90</td>
+                      <td>13:45</td>
+                      <td><span class="status-badge preparing">Preparando</span></td>
+                      <td>
+                        <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#1297</td>
+                      <td>Amanda Costa</td>
+                      <td>R$ 42,50</td>
+                      <td>13:30</td>
+                      <td><span class="status-badge delivered">Entregue</span></td>
+                      <td>
+                        <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#1296</td>
+                      <td>Roberto Santos</td>
+                      <td>R$ 87,60</td>
+                      <td>13:15</td>
+                      <td><span class="status-badge on-the-way">A caminho</span></td>
+                      <td>
+                        <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#1295</td>
+                      <td>Patricia Oliveira</td>
+                      <td>R$ 24,90</td>
+                      <td>12:55</td>
+                      <td><span class="status-badge waiting">Aguardando</span></td>
+                      <td>
+                        <button class="action-btn"><i class="fas fa-ellipsis-v"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="dashboard-card alert-card">
+              <div class="card-header">
+                <h3>Estoque Crítico</h3>
+                <a href="#" class="view-all">Ver todos</a>
+              </div>
+              <div class="alert-list">
+                <div class="alert-item critical">
+                  <div class="alert-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                  </div>
+                  <div class="alert-content">
+                    <h4>Hambúrguer</h4>
+                    <p>2.3kg restantes (mínimo: 5kg)</p>
+                  </div>
+                  <button class="alert-action">Repor</button>
+                </div>
+                <div class="alert-item warning">
+                  <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="alert-content">
+                    <h4>Queijo Cheddar</h4>
+                    <p>1.1kg restantes (mínimo: 2kg)</p>
+                  </div>
+                  <button class="alert-action">Repor</button>
+                </div>
+                <div class="alert-item warning">
+                  <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="alert-content">
+                    <h4>Pão de Hamburguer</h4>
+                    <p>8 unidades (mínimo: 15)</p>
+                  </div>
+                  <button class="alert-action">Repor</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+  <!-- Seção Pedidos -->
+<section id="pedidos" class="content-section">
+  <div class="section-header">
+    <div class="section-title">
+      <h2>Gerenciamento de Pedidos</h2>
+      <p>Visualize e gerencie todos os pedidos em tempo real</p>
+    </div>
+    <div class="section-actions">
+      <button class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Novo Pedido
+      </button>
+    </div>
+  </div>
+
+  <div class="orders-grid">
+    <!-- Filtros e estatísticas rápidas -->
+    <div class="orders-stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <h3>2</h3>
+          <p>Aguardando</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div class="stat-content">
+          <h3>1</h3>
+          <p>Preparando</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="stat-content">
+          <h3>1</h3>
+          <p>A caminho</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="stat-content">
+          <h3>1</h3>
+          <p>Concluídos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de pedidos -->
+    <div class="orders-list">
+      <div class="orders-filters">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-status="all">Todos</button>
+          <button class="filter-tab" data-status="waiting">Aguardando</button>
+          <button class="filter-tab" data-status="preparando">Preparando</button>
+          <button class="filter-tab" data-status="on-the-way">A caminho</button>
+          <button class="filter-tab" data-status="delivered">Entregues</button>
+        </div>
+        <div class="filter-options">
+          <select class="filter-select">
+            <option>Hoje</option>
+            <option>Ontem</option>
+            <option>Esta semana</option>
+            <option>Este mês</option>
+          </select>
+          <input type="text" class="filter-search" placeholder="Buscar pedido ou cliente...">
+        </div>
+      </div>
+
+      <div class="orders-table">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Itens</th>
+              <th>Total</th>
+              <th>Horário</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="order-row urgent">
+              <td>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+      <!-- Seção Cardápio -->
+<section id="cardapio" class="content-section">
+    <div class="section-header">
+        <div class="section-title">
+            <h2>Gerenciamento do Cardápio</h2>
+    <p>Organize e atualize os itens do seu cardápio</p>
+        </div>
+        <div class="section-actions">
+            <button class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Novo Item
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-grid">
+        <!-- Categorias do cardápio -->
+        <div class="menu-categories">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">
+                    <i class="fas fa-list"></i>
+                    Todos
+                </button>
+                <button class="category-tab" data-category="burgers">
+                    <i class="fas fa-hamburger"></i>
+                    Hambúrguers
+                </button>
+                <button class="category-tab" data-category="sides">
+                    <i class="fas fa-french-fries"></i>
+                    Acompanhamentos
+                </button>
+                <button class="category-tab" data-category="drinks">
+                    <i class="fas fa-coffee"></i>
+                    Bebidas
+                </button>
+                <button class="category-tab" data-category="desserts">
+                    <i class="fas fa-ice-cream"></i>
+                    Sobremesas
+                </button>
+            </div>
+        </div>
+
+        <!-- Lista de itens do cardápio -->
+        <div class="menu-items">
+            <div class="menu-controls">
+                <div class="search-controls">
+                    <input type="text" class="menu-search" placeholder="Buscar item...">
+                    <select class="status-filter">
+                        <option value="all">Todos os status</option>
+                        <option value="active">Ativos</option>
+                        <option value="inactive">Inativos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AQUI É ONDE OS ITENS SERÃO ADICIONADOS -->
+            <div class="items-grid">
+                <!-- Os itens serão adicionados aqui dinamicamente pelo JavaScript -->
+                
+                <!-- Exemplo de item (pode remover depois) -->
+                <div class="menu-item-card active" data-category="burgers" data-status="active">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=200&fit=crop" alt="Hambúrguer Clássico">
+                        <div class="item-status active">✅ Disponível</div>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3>Hambúrguer Clássico</h3>
+                            <div class="item-price">R$ 25,90</div>
+                        </div>
+                        <p class="item-description">Pão artesanal, hambúrguer 150g, queijo, alface, tomate e molho especial</p>
+                        <div class="item-meta">
+                            <span class="item-category">🍔 Hambúrguers</span>
+                            <span class="item-sales">📊 Vendidos: 18</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-sm btn-primary edit-item">✏️ Editar</button>
+                            <button class="btn btn-sm btn-secondary duplicate-item">📋 Duplicar</button>
+                            <button class="btn btn-sm btn-warning toggle-status">🚫 Desativar</button>
+                            <button class="btn btn-sm btn-danger delete-item">🗑️ Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+   <!-- Seção Estoque -->
+<section id="estoque" class="content-section">
+    <div class="section-header">
+      <div class="section-title">
+        <h2>Controle de Estoque</h2>
+        <p>Monitore e gerencie seu inventário em tempo real</p>
+      </div>
+      <div class="section-actions">
+        <button class="btn btn-secondary">
+          <i class="fas fa-download"></i>
+          Exportar
+        </button>
+        <button class="btn btn-primary">
+          <i class="fas fa-plus"></i>
+          Adicionar Item
+        </button>
+      </div>
+    </div>
+  
+    <div class="stock-grid">
+      <!-- Alertas de estoque -->
+      <div class="stock-alerts">
+        <div class="alert-summary">
+          <div class="alert-card critical">
+            <div class="alert-icon">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="alert-content">
+              <h3>3</h3>
+              <p>Crítico</p>
+            </div>
+          </div>
+          <div class="alert-card warning">
+            <div class="alert-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="alert-content">
+              <h3>7</h3>
+              <p>Baixo</p>
+            </div>
+          </div>
+          <div class="alert-card normal">
+            <div class="alert-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="alert-content">
+              <h3>4</h3>
+              <p>Normal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Lista de itens em estoque -->
+      <div class="stock-list">
+        <div class="stock-filters">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Todos</button>
+            <button class="filter-tab" data-filter="critical">Crítico</button>
+            <button class="filter-tab" data-filter="low">Baixo</button>
+            <button class="filter-tab" data-filter="normal">Normal</button>
+          </div>
+          <div class="filter-controls">
+            <select class="category-filter">
+              <option value="all">Todas as categorias</option>
+              <option value="carnes">Carnes</option>
+              <option value="vegetais">Vegetais</option>
+              <option value="paes">Pães</option>
+              <option value="bebidas">Bebidas</option>
+              <option value="condimentos">Condimentos</option>
+            </select>
+            <input type="text" class="stock-search" placeholder="Buscar item...">
+          </div>
+        </div>
+  
+        <div class="stock-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Categoria</th>
+                <th>Quantidade Atual</th>
+                <th>Mínimo</th>
+                <th>Máximo</th>
+                <th>Valor Unit.</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+      <!-- Seção Relatórios -->
+      <section id="relatorios" class="content-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h2>Relatórios e Análises</h2>
+            <p>Acompanhe o desempenho do seu negócio com relatórios detalhados</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary">
+              <i class="fas fa-calendar-alt"></i>
+              Período
+            </button>
+            <button class="btn btn-primary">
+              <i class="fas fa-download"></i>
+              Exportar
+            </button>
+          </div>
+        </div>
+
+        <div class="reports-grid">
+          <!-- Seletor de período -->
+          <div class="period-selector">
+            <div class="period-tabs">
+              <button class="period-tab active" data-period="today">Hoje</button>
+              <button class="period-tab" data-period="week">Esta Semana</button>
+              <button class="period-tab" data-period="month">Este Mês</button>
+              <button class="period-tab" data-period="year">Este Ano</button>
+              <button class="period-tab" data-period="custom">Personalizado</button>
+            </div>
+            <div class="date-range">
+              <input type="date" class="date-input" value="2025-05-24">
+              <span>até</span>
+              <input type="date" class="date-input" value="2025-05-24">
+            </div>
+          </div>
+
+          <!-- Relatórios financeiros -->
+          <div class="financial-reports">
+            <div class="report-card">
+              <div class="report-header">
+                <h3>Resumo Financeiro</h3>
+                <button class="report-export">
+                  <i class="fas fa-file-pdf"></i>
+                </button>
+              </div>
+              <div class="financial-summary">
+                <div class="financial-item">
+                  <div class="financial-label">Receita Bruta</div>
+                  <div class="financial-value positive">R$ 2.450,80</div>
+                  <div class="financial-change positive">+12%</div>
+                </div>
+                <div class="financial-item">
+                  <div class="financial-label">Despesas</div>
+                  <div class="financial-value negative">R$ 890,45</div>
+                  <div class="financial-change negative">+5%</div>
+                </div>
+                <div class="financial-item">
+                  <div class="financial-label">Lucro Líquido</div>
+                  <div class="financial-value positive">R$ 1.560,35</div>
+                  <div class="financial-change positive">+18%</div>
+                </div>
+                <div class="financial-item">
+                  <div class="financial-label">Margem de Lucro</div>
+                  <div class="financial-value">63.7%</div>
+                  <div class="financial-change positive">+4%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <div class="report-header">
+                <h3>Vendas por Categoria</h3>
+                <button class="report-export">
+                  <i class="fas fa-file-excel"></i>
+                </button>
+              </div>
+              <div class="category-chart">
+                <canvas id="category-sales-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relatórios operacionais -->
+          <div class="operational-reports">
+            <div class="report-card">
+              <div class="report-header">
+                <h3>Produtos Mais Vendidos</h3>
+                <button class="report-export">
+                  <i class="fas fa-file-csv"></i>
+                </button>
+              </div>
+              <div class="top-products-list">
+                <div class="product-item">
+                  <div class="product-rank">1</div>
+                  <div class="product-info">
+                    <h4>Hambúrguer Clássico</h4>
+                    <p>18 vendidos</p>
+                  </div>
+                  <div class="product-revenue">R$ 466,20</div>
+                </div>
+                <div class="product-item">
+                  <div class="product-rank">2</div>
+                  <div class="product-info">
+                    <h4>Batata Frita</h4>
+                    <p>25 vendidos</p>
+                  </div>
+                  <div class="product-revenue">R$ 322,50</div>
+                </div>
+                <div class="product-item">
+                  <div class="product-rank">3</div>
+                  <div class="product-info">
+                    <h4>Hambúrguer Bacon</h4>
+                    <p>12 vendidos</p>
+                  </div>
+                  <div class="product-revenue">R$ 394,80</div>
+                </div>
+                <div class="product-item">
+                  <div class="product-rank">4</div>
+                  <div class="product-info">
+                    <h4>Refrigerante</h4>
+                    <p>35 vendidos</p>
+                  </div>
+                  <div class="product-revenue">R$ 206,50</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <div class="report-header">
+                <h3>Performance de Entrega</h3>
+                <button class="report-export">
+                  <i class="fas fa-file-pdf"></i>
+                </button>
+              </div>
+              <div class="delivery-metrics">
+                <div class="metric-item">
+                  <div class="metric-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="metric-content">
+                    <h4>Tempo Médio</h4>
+                    <p>32 minutos</p>
+                    <span class="metric-trend negative">+8% vs ontem</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-icon">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <div class="metric-content">
+                    <h4>Entregas no Prazo</h4>
+                    <p>89%</p>
+                    <span class="metric-trend positive">+3% vs ontem</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-icon">
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <div class="metric-content">
+                    <h4>Avaliação Média</h4>
+                    <p>4.7/5</p>
+                    <span class="metric-trend neutral">sem alteração</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Despesas -->
+      <section id="despesas" class="content-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h2>Controle de Despesas</h2>
+            <p>Gerencie e monitore todas as despesas do seu negócio</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary">
+              <i class="fas fa-filter"></i>
+              Filtrar
+            </button>
+            <button class="btn btn-primary">
+              <i class="fas fa-plus"></i>
+              Nova Despesa
+            </button>
+          </div>
+        </div>
+
+        <div class="expenses-grid">
+          <!-- Resumo de despesas -->
+          <div class="expenses-summary">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-calendar-day"></i>
+              </div>
+              <div class="summary-content">
+                <h3>Hoje</h3>
+                <p class="summary-value">R$ 125,90</p>
+                <span class="summary-change positive">-15% vs ontem</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-calendar-week"></i>
+              </div>
+              <div class="summary-content">
+                <h3>Esta Semana</h3>
+                <p class="summary-value">R$ 890,45</p>
+                <span class="summary-change negative">+8% vs semana passada</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <div class="summary-content">
+                <h3>Este Mês</h3>
+                <p class="summary-value">R$ 3.245,80</p>
+                <span class="summary-change positive">-3% vs mês passado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Categorias de despesas -->
+          <div class="expense-categories">
+            <div class="category-header">
+              <h3>Despesas por Categoria</h3>
+              <select class="period-select">
+                <option>Este mês</option>
+                <option>Mês passado</option>
+                <option>Últimos 3 meses</option>
+              </select>
+            </div>
+            <div class="categories-chart">
+              <canvas id="expenses-by-category-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Lista de despesas -->
+          <div class="expenses-list">
+            <div class="expenses-filters">
+              <div class="filter-controls">
+                <select class="category-filter">
+                  <option value="all">Todas as categorias</option>
+                  <option value="ingredientes">Ingredientes</option>
+                  <option value="combustivel">Combustível</option>
+                  <option value="manutencao">Manutenção</option>
+                  <option value="marketing">Marketing</option>
+                  <option value="outros">Outros</option>
+                </select>
+                <input type="text" class="expenses-search" placeholder="Buscar despesa...">
+                <input type="date" class="date-filter" value="2025-05-24">
+              </div>
+            </div>
+
+            <div class="expenses-table">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Valor</th>
+                    <th>Fornecedor</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>24/05/2025</td>
+                    <td>
+                      <div class="expense-info">
+                        <strong>Compra de Hambúrguer</strong>
+                        <span class="expense-note">Reposição de estoque</span>
+                      </div>
+                    </td>
+                    <td><span class="category-badge ingredientes">Ingredientes</span></td>
+                    <td><strong>R$ 185,00</strong></td>
+                    <td>Açougue Central</td>
+                    <td><span class="status-badge paid">Pago</span></td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="btn btn-sm btn-secondary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>24/05/2025</td>
+                    <td>
+                      <div class="expense-info">
+                        <strong>Abastecimento</strong>
+                        <span class="expense-note">Gasolina para food truck</span>
+                      </div>
+                    </td>
+                    <td><span class="category-badge combustivel">Combustível</span></td>
+                    <td><strong>R$ 95,50</strong></td>
+                    <td>Posto Shell</td>
+                    <td><span class="status-badge paid">Pago</span></td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="btn btn-sm btn-secondary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>23/05/2025</td>
+                    <td>
+                      <div class="expense-info">
+                        <strong>Manutenção de Equipamento</strong>
+                        <span class="expense-note">Reparo da chapa</span>
+                      </div>
+                    </td>
+                    <td><span class="category-badge manutencao">Manutenção</span></td>
+                    <td><strong>R$ 150,00</strong></td>
+                    <td>Técnico João</td>
+                    <td><span class="status-badge pending">Pendente</span></td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="btn btn-sm btn-success">Pagar</button>
+                        <button class="btn btn-sm btn-secondary">Editar</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>22/05/2025</td>
+                    <td>
+                      <div class="expense-info">
+                        <strong>Anúncio Facebook</strong>
+                        <span class="expense-note">Campanha promocional</span>
+                      </div>
+                    </td>
+                    <td><span class="category-badge marketing">Marketing</span></td>
+                    <td><strong>R$ 80,00</strong></td>
+                    <td>Meta Ads</td>
+                    <td><span class="status-badge paid">Pago</span></td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="btn btn-sm btn-secondary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Configurações -->
+      <section id="configuracoes" class="content-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h2>Configurações do Sistema</h2>
+            <p>Personalize e configure seu painel administrativo</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary">
+              <i class="fas fa-undo"></i>
+              Restaurar Padrões
+            </button>
+            <button class="btn btn-primary">
+              <i class="fas fa-save"></i>
+              Salvar Alterações
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Menu de configurações -->
+          <div class="settings-menu">
+            <div class="settings-nav">
+              <button class="settings-nav-item active" data-settings="general">
+                <i class="fas fa-cog"></i>
+                Geral
+              </button>
+              <button class="settings-nav-item" data-settings="business">
+                <i class="fas fa-store"></i>
+                Negócio
+              </button>
+              <button class="settings-nav-item" data-settings="notifications">
+                <i class="fas fa-bell"></i>
+                Notificações
+              </button>
+              <button class="settings-nav-item" data-settings="payment">
+                <i class="fas fa-credit-card"></i>
+                Pagamentos
+              </button>
+              <button class="settings-nav-item" data-settings="users">
+                <i class="fas fa-users"></i>
+                Usuários
+              </button>
+          </div>
+
+          <!-- Painel de configurações -->
+          <div class="settings-panel">
+            <!-- Configurações Gerais -->
+            <div class="settings-section active" id="general-settings">
+              <h3>Configurações Gerais</h3>
+              
+              <div class="settings-group">
+                <h4>Aparência</h4>
+                <div class="setting-item">
+                  <label>Tema</label>
+                  <button class="dark-mode-toggle" title="Alternar modo claro/escuro">
+                    <i class="fas fa-moon"></i>
+                  </button>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="compact-mode" checked>
+                  <label for="compact-mode">Modo compacto</label>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4>Sistema</h4>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="auto-refresh" checked>
+                  <label for="auto-refresh">Atualização automática</label>
+                </div>
+                <div class="setting-item">
+                  <label>Intervalo de atualização</label>
+                  <select class="setting-select">
+                    <option value="30">30 segundos</option>
+                    <option value="60" selected>1 minuto</option>
+                    <option value="300">5 minutos</option>
+                    <option value="900">15 minutos</option>
+                  </select>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="notifications-sound" checked>
+                  <label for="notifications-sound">Som de notificações</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Configurações de Negócio -->
+            <div class="settings-section" id="business-settings">
+              <h3>Configurações do Negócio</h3>
+              
+              <div class="settings-group">
+                <h4>Informações Básicas</h4>
+                <div class="setting-item">
+                  <label>Nome do Estabelecimento</label>
+                  <input type="text" value="RodaFood Burger" class="setting-input">
+                </div>
+                <div class="setting-item">
+                  <label>CNPJ</label>
+                  <input type="text" value="12.345.678/0001-99" class="setting-input">
+                </div>
+                <div class="setting-item">
+                  <label>Telefone</label>
+                  <input type="tel" value="(11) 99999-9999" class="setting-input">
+                </div>
+                <div class="setting-item">
+                  <label>Endereço</label>
+                  <textarea class="setting-textarea">Av. Paulista, 1000 - São Paulo/SP</textarea>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4>Horário de Funcionamento</h4>
+                <div class="business-hours">
+                  <div class="day-hours">
+                    <span>Segunda a Sexta</span>
+                    <input type="time" value="11:00"> às <input type="time" value="22:00">
+                  </div>
+                  <div class="day-hours">
+                    <span>Sábado</span>
+                    <input type="time" value="11:00"> às <input type="time" value="23:00">
+                  </div>
+                  <div class="day-hours">
+                    <span>Domingo</span>
+                    <input type="time" value="12:00"> às <input type="time" value="21:00">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Configurações de Notificações -->
+            <div class="settings-section" id="notifications-settings">
+              <h3>Configurações de Notificações</h3>
+              
+              <div class="settings-group">
+                <h4>Alertas</h4>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="low-stock-alerts" checked>
+                  <label for="low-stock-alerts">Alertas de estoque baixo</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="new-order-alerts" checked>
+                  <label for="new-order-alerts">Alertas de novo pedido</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="order-status-alerts" checked>
+                  <label for="order-status-alerts">Alertas de mudança de status</label>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4>Métodos de Notificação</h4>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="email-notifications" checked>
+                  <label for="email-notifications">E-mail</label>
+                </div>
+                <div class="setting-item">
+                  <label>E-mail para notificações</label>
+                  <input type="email" value="contato@rodafood.com.br" class="setting-input">
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="push-notifications" checked>
+                  <label for="push-notifications">Notificações push</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="sms-notifications">
+                  <label for="sms-notifications">SMS</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Configurações de Pagamento -->
+            <div class="settings-section" id="payment-settings">
+              <h3>Configurações de Pagamento</h3>
+              
+              <div class="settings-group">
+                <h4>Métodos de Pagamento</h4>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="cash-payment" checked>
+                  <label for="cash-payment">Dinheiro</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="credit-card-payment" checked>
+                  <label for="credit-card-payment">Cartão de Crédito</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="debit-card-payment" checked>
+                  <label for="debit-card-payment">Cartão de Débito</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="pix-payment" checked>
+                  <label for="pix-payment">PIX</label>
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="online-payment">
+                  <label for="online-payment">Pagamento Online</label>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4>Taxas e Configurações</h4>
+                <div class="setting-item">
+                  <label>Taxa de entrega</label>
+                  <input type="number" value="5.00" class="setting-input" min="0" step="0.01">
+                </div>
+                <div class="setting-item checkbox">
+                  <input type="checkbox" id="delivery-free-over" checked>
+                  <label for="delivery-free-over">Entrega grátis acima de</label>
+                  <input type="number" value="50.00" class="setting-input small" min="0" step="0.01">
+                </div>
+              </div>
+            </div>
+
+            <!-- Configurações de Usuários -->
+            <div class="settings-section" id="users-settings">
+              <h3>Gerenciamento de Usuários</h3>
+              
+              <div class="settings-group">
+                <h4>Usuários Cadastrados</h4>
+                <div class="users-list">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Perfil</th>
+                        <th>Último Acesso</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Admin</td>
+                        <td>admin@rodafood.com.br</td>
+                        <td><span class="role-badge admin">Administrador</span></td>
+                        <td>24/05/2025 14:30</td>
+                        <td>
+                          <button class="btn btn-sm btn-secondary">Editar</button>
+                          <button class="btn btn-sm btn-danger">Remover</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Gerente</td>
+                        <td>gerente@rodafood.com.br</td>
+                        <td><span class="role-badge manager">Gerente</span></td>
+                        <td>24/05/2025 13:45</td>
+                        <td>
+                          <button class="btn btn-sm btn-secondary">Editar</button>
+                          <button class="btn btn-sm btn-danger">Remover</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Atendente</td>
+                        <td>atendente@rodafood.com.br</td>
+                        <td><span class="role-badge attendant">Atendente</span></td>
+                        <td>24/05/2025 12:15</td>
+                        <td>
+                          <button class="btn btn-sm btn-secondary">Editar</button>
+                          <button class="btn btn-sm btn-danger">Remover</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <button class="btn btn-primary mt-3">
+                  <i class="fas fa-plus"></i>
+                  Adicionar Usuário
+                </button>
+              </div>
+
+              <div class="settings-group">
+                <h4>Permissões</h4>
+                <div class="permissions-grid">
+                  <div class="permission-item">
+                    <h5>Administrador</h5>
+                    <p>Acesso completo a todas as funcionalidades do sistema</p>
+                  </div>
+                  <div class="permission-item">
+                    <h5>Gerente</h5>
+                    <p>Acesso a todas as áreas exceto configurações do sistema</p>
+                  </div>
+                  <div class="permission-item">
+                    <h5>Atendente</h5>
+                    <p>Acesso apenas a pedidos e cardápio</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="adm.js"></script>
+</body>
+</html>
